@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社IHY | 小樽の解体業者</title>
+<meta name="description" content="小樽市で家屋・アパートの解体業者をお探しなら株式会社IHYへ。家屋解体・アパート解体・火災現場の解体に対応。無料相談受付中。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; }
+
+/* ============================================
+   CSS VARIABLES
+============================================ */
+:root {
+  --orange: #e8650a;
+  --orange-h: #f07820;
+  --dark: #1a1a1a;
+  --black: #0d0d0d;
+  --gray: #888;
+  --light: #f5f5f3;
+  --white: #ffffff;
+  --border: #e8e8e8;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --font-en: 'Barlow Condensed', sans-serif;
+  --font-disp: 'Bebas Neue', sans-serif;
+}
+
+/* ============================================
+   LAYOUT HELPERS
+============================================ */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec { padding: 96px 0; }
+.sec-sm { padding: 64px 0; }
+.bg-dark { background: var(--dark); }
+.bg-light { background: var(--light); }
+.bg-black { background: var(--black); }
+.text-center { text-align: center; }
+
+.sec-label {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+.sec-label--light { color: rgba(255,255,255,0.45); }
+
+.sec-title {
+  font-size: clamp(26px, 3.5vw, 44px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+.sec-title--light { color: #fff; }
+
+.sec-desc {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+.sec-desc--light { color: rgba(255,255,255,0.55); }
+
+.sec-head { margin-bottom: 56px; }
+
+/* ============================================
+   BUTTONS
+============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--font-jp);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  border: none;
+}
+.btn--orange {
+  background: var(--orange);
+  color: #fff;
+}
+.btn--orange:hover { background: var(--orange-h); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,101,10,0.35); }
+.btn--outline-white {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.55);
+}
+.btn--outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+.btn--outline-dark {
+  background: transparent;
+  color: var(--dark);
+  border: 2px solid var(--dark);
+}
+.btn--outline-dark:hover { background: var(--dark); color: #fff; }
+.btn--lg { padding: 18px 40px; font-size: 16px; }
+
+/* ============================================
+   FADE-IN ANIMATION
+============================================ */
+.fi {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fi.on { opacity: 1; transform: none; }
+.fi-d1 { transition-delay: 0.1s; }
+.fi-d2 { transition-delay: 0.2s; }
+.fi-d3 { transition-delay: 0.3s; }
+
+/* ============================================
+   HEADER
+============================================ */
+.hdr {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+.hdr.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+.hdr-inner {
+  display: flex;
+  align-items: center;
+  height: 70px;
+  gap: 36px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.logo-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.logo-name { font-size: 15px; font-weight: 800; color: var(--dark); }
+.logo-sub { font-size: 10px; color: var(--gray); letter-spacing: 0.5px; }
+
+.main-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.main-nav a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.main-nav a:hover { color: var(--orange); }
+.main-nav .nav-cta {
+  background: var(--orange);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+.main-nav .nav-cta:hover { background: var(--orange-h); color: #fff; }
+
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+  margin-left: auto;
+}
+.ham span { display: block; width: 24px; height: 2px; background: var(--dark); transition: 0.3s; }
+.ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity: 0; }
+.ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mob-menu {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  padding: 8px 0 24px;
+}
+.mob-menu.open { display: flex; }
+.mob-menu a {
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #f0f0f0;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.mob-menu a:hover { color: var(--orange); }
+.mob-menu .mob-cta {
+  margin: 16px 32px 0;
+  background: var(--orange);
+  color: #fff;
+  text-align: center;
+  padding: 14px;
+  border-radius: 3px;
+  border-bottom: none;
+}
+
+/* ============================================
+   PAGE TABS
+============================================ */
+.page-tabs {
+  display: flex;
+  border-bottom: 2px solid #eee;
+  background: #fff;
+  position: sticky;
+  top: 70px;
+  z-index: 90;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.page-tabs::-webkit-scrollbar { display: none; }
+.ptab {
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--font-jp);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ptab:hover { color: var(--dark); }
+.ptab.on { color: var(--orange); border-bottom-color: var(--orange); }
+
+/* ============================================
+   PAGES
+============================================ */
+.page { display: none; }
+.page.on { display: block; }
+
+/* ============================================
+   HERO
+============================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  margin-top: 70px;
+}
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.act { opacity: 1; }
+.hero-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 60%, rgba(0,0,0,0.1) 100%);
+  z-index: 1;
+}
+.hero-cnt {
+  position: relative; z-index: 2;
+  max-width: 1160px; margin: 0 auto; padding: 0 32px;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange); color: #fff;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 3px;
+  padding: 6px 16px; border-radius: 2px; margin-bottom: 24px;
+  opacity: 0; animation: fy 0.7s 0.3s forwards; width: fit-content;
+}
+.hero-h1 {
+  font-size: clamp(44px, 7.5vw, 92px);
+  font-weight: 900; color: #fff;
+  line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 24px;
+}
+.hero-h1 span { display: block; opacity: 0; }
+.hero-h1 span:nth-child(1) { animation: fy 0.8s 0.5s forwards; }
+.hero-h1 span:nth-child(2) { animation: fy 0.8s 0.7s forwards; }
+.hero-p {
+  font-size: 16px; color: rgba(255,255,255,0.78);
+  line-height: 1.9; margin-bottom: 40px;
+  opacity: 0; animation: fy 0.8s 0.9s forwards;
+}
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fy 0.8s 1.1s forwards;
+}
+.hero-dots {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 3; display: flex; gap: 10px;
+}
+.dot {
+  width: 36px; height: 3px;
+  background: rgba(255,255,255,0.3); cursor: pointer;
+  transition: background 0.3s; border: none;
+}
+.dot.act { background: var(--orange); }
+.scroll-ind {
+  position: absolute; bottom: 32px; right: 40px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(255,255,255,0.4); font-family: var(--font-en);
+  font-size: 10px; letter-spacing: 4px;
+}
+.scroll-line {
+  width: 1px; height: 52px;
+  background: rgba(255,255,255,0.2); position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute;
+  top: -100%; width: 100%; height: 100%;
+  background: var(--orange); animation: sl 1.6s infinite;
+}
+@keyframes fy { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+@keyframes sl { 0%{top:-100%} 100%{top:100%} }
+
+/* ============================================
+   INTRO
+============================================ */
+.intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.intro-text h2 { margin-bottom: 20px; }
+.intro-text p { color: #555; line-height: 1.9; font-size: 15px; margin-bottom: 28px; }
+.link-arr { color: var(--orange); font-weight: 700; font-size: 14px; cursor: pointer; }
+.link-arr:hover { text-decoration: underline; }
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: var(--border);
+}
+.stat {
+  background: #fff; padding: 36px 28px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stat:last-child { grid-column: span 2; }
+.stat-n {
+  font-family: var(--font-disp); font-size: 62px;
+  line-height: 1; color: var(--orange); letter-spacing: 1px;
+}
+.stat-n small { font-size: 36px; }
+.stat-l { font-size: 12px; color: var(--gray); font-weight: 600; letter-spacing: 0.5px; }
+
+/* ============================================
+   SERVICE CARDS
+============================================ */
+.svc-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+}
+.svc-card {
+  background: #222; overflow: hidden;
+  display: block; transition: transform 0.3s; cursor: pointer;
+}
+.svc-card:hover { transform: translateY(-5px); }
+.svc-card-img {
+  height: 240px; background-size: cover; background-position: center;
+  transition: transform 0.5s;
+}
+.svc-card:hover .svc-card-img { transform: scale(1.06); }
+.svc-card-body { padding: 28px 24px; color: #fff; }
+.svc-tag {
+  display: inline-block; padding: 3px 10px;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 2px;
+  border-radius: 2px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.12);
+}
+.svc-tag.org { background: var(--orange); }
+.svc-card-body h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.svc-card-body p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; }
+.svc-card-lnk { font-size: 13px; color: var(--orange); font-weight: 700; }
+
+/* ============================================
+   CASES PREVIEW
+============================================ */
+.cases-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-bottom: 48px;
+}
+.case-item { display: block; cursor: pointer; }
+.case-img {
+  height: 210px; background-size: cover; background-position: center;
+  position: relative; overflow: hidden;
+}
+.case-item:hover .case-img { transform: scale(1.02); transition: transform 0.3s; }
+.case-img-tag {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(0,0,0,0.65); color: #fff;
+  font-size: 11px; padding: 3px 10px; border-radius: 2px; font-weight: 600;
+}
+.case-body { padding: 14px 0; }
+.case-body h4 { font-size: 14px; font-weight: 700; line-height: 1.5; margin-bottom: 6px; }
+.case-date { font-size: 12px; color: var(--gray); }
+.center-btn { text-align: center; }
+
+/* ============================================
+   INSTAGRAM
+============================================ */
+.ig-wrap { display: flex; justify-content: center; }
+.ig-box {
+  text-align: center; padding: 56px 40px;
+  background: #fff; border: 2px dashed #ddd; border-radius: 8px;
+  max-width: 440px; width: 100%;
+}
+.ig-icon { margin-bottom: 16px; display: flex; justify-content: center; color: #c13584; }
+.ig-box p { color: var(--gray); margin-bottom: 24px; line-height: 1.7; }
+.btn-ig {
+  display: inline-block;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #bc1888);
+  color: #fff; padding: 12px 28px; border-radius: 4px;
+  font-weight: 700; font-size: 14px; transition: opacity 0.2s;
+}
+.btn-ig:hover { opacity: 0.85; }
+
+/* ============================================
+   AREA
+============================================ */
+.area-sec {
+  position: relative; padding: 96px 0;
+  background-size: cover; background-position: center;
+}
+.area-ov { position: absolute; inset: 0; background: rgba(0,0,0,0.68); }
+.area-inner { position: relative; z-index: 1; }
+.area-tags {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; max-width: 860px; margin: 0 auto;
+}
+.area-tags span {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+  color: #fff; padding: 12px 24px; font-size: 14px; font-weight: 500;
+  border-radius: 3px; transition: background 0.2s;
+}
+.area-tags span:hover { background: rgba(232,101,10,0.45); border-color: var(--orange); }
+
+/* ============================================
+   MAP
+============================================ */
+.map-frame {
+  border-radius: 6px; overflow: hidden;
+  margin-bottom: 28px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); line-height: 0;
+}
+.map-frame iframe { display: block; width: 100%; height: 400px; border: 0; }
+.map-info {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; background: var(--border);
+}
+.map-row {
+  background: #f8f8f8; padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.map-row strong {
+  font-size: 11px; color: var(--gray);
+  font-family: var(--font-en); letter-spacing: 2px; text-transform: uppercase;
+}
+.map-row span, .map-row a { font-size: 15px; font-weight: 600; }
+.map-row a { color: var(--orange); }
+
+/* ============================================
+   CTA STRIP
+============================================ */
+.cta-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 40px; align-items: center;
+}
+.cta-col { text-align: center; }
+.cta-lbl {
+  font-family: var(--font-en); font-size: 12px; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 12px; display: block;
+}
+.cta-tel {
+  display: block; font-family: var(--font-disp); font-size: 42px;
+  color: var(--orange); letter-spacing: 2px; margin-bottom: 6px; line-height: 1;
+}
+.cta-hours { font-size: 13px; color: rgba(255,255,255,0.4); }
+.cta-div { width: 1px; height: 80px; background: rgba(255,255,255,0.12); }
+
+/* ============================================
+   FOOTER
+============================================ */
+.ftr { background: var(--black); color: rgba(255,255,255,0.5); padding: 64px 0 0; }
+.ftr-grid {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 80px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.ftr-brand p { font-size: 13px; line-height: 1.8; margin-bottom: 6px; }
+.ftr-brand a { color: var(--orange); font-weight: 700; font-size: 15px; }
+.ftr-nav { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.ftr-nav a { font-size: 13.5px; color: rgba(255,255,255,0.5); transition: color 0.2s; cursor: pointer; }
+.ftr-nav a:hover { color: #fff; }
+.ftr-bottom {
+  padding: 22px 0; text-align: center;
+  font-size: 12px; color: rgba(255,255,255,0.25);
+}
+
+/* ============================================
+   PAGE HERO (inner pages)
+============================================ */
+.pg-hero {
+  height: 300px; background-size: cover; background-position: center;
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.pg-hero::after {
+  content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+}
+.pg-hero-cnt { position: relative; z-index: 1; text-align: center; color: #fff; }
+.pg-hero-cnt h1 { font-size: clamp(26px, 5vw, 52px); font-weight: 900; margin-top: 8px; }
+
+/* BREADCRUMB */
+.bc { padding: 14px 0; font-size: 13px; color: var(--gray); border-bottom: 1px solid #eee; }
+.bc a { color: var(--orange); cursor: pointer; }
+.bc span { margin: 0 8px; }
+
+/* ============================================
+   SERVICE PAGE
+============================================ */
+.svc-det { padding: 80px 0; border-bottom: 1px solid #eee; }
+.svc-det:last-child { border-bottom: none; }
+.svc-det-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.svc-det-grid.rev > :first-child { order: 2; }
+.svc-det-grid.rev > :last-child { order: 1; }
+.svc-det-img {
+  height: 380px; background-size: cover; background-position: center; border-radius: 4px;
+}
+.svc-badge {
+  display: inline-block; background: var(--orange); color: #fff;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 3px;
+  padding: 4px 14px; border-radius: 2px; margin-bottom: 16px;
+}
+.svc-det-body h2 { font-size: 26px; margin-bottom: 18px; }
+.svc-det-body p { color: #555; font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+.feat-list { list-style: none; margin: 20px 0 28px; }
+.feat-list li {
+  padding: 10px 0; border-bottom: 1px solid #f0f0f0;
+  font-size: 14px; display: flex; align-items: center; gap: 10px;
+}
+.feat-list li::before { content: '✓'; color: var(--orange); font-weight: 900; flex-shrink: 0; }
+.small-tel { margin-top: 10px; font-size: 13px; color: var(--gray); }
+.small-tel a { color: var(--orange); font-weight: 700; }
+
+/* ============================================
+   CASES PAGE
+============================================ */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+.fbtn {
+  padding: 10px 22px; border: 2px solid #ddd; background: #fff;
+  border-radius: 3px; font-family: var(--font-jp); font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+.fbtn:hover, .fbtn.on { background: var(--dark); color: #fff; border-color: var(--dark); }
+.cases-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px;
+}
+.case-card {
+  display: block; background: #fff; border: 1px solid #eee;
+  border-radius: 4px; overflow: hidden; cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.case-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-4px); }
+.case-card-img { height: 210px; background-size: cover; background-position: center; position: relative; }
+.case-card-body { padding: 18px 22px; }
+.case-card-body h3 { font-size: 14px; font-weight: 700; line-height: 1.55; margin-bottom: 8px; }
+.case-card-body p { font-size: 12px; color: var(--gray); }
+
+/* ============================================
+   COMPANY PAGE
+============================================ */
+.co-table { width: 100%; border-collapse: collapse; }
+.co-table tr { border-bottom: 1px solid #eee; }
+.co-table th {
+  width: 180px; padding: 18px 22px; text-align: left;
+  font-size: 14px; font-weight: 700; background: #f8f8f8;
+  vertical-align: top; color: #444;
+}
+.co-table td { padding: 18px 22px; font-size: 14px; color: #555; line-height: 1.8; }
+
+/* ============================================
+   CONTACT PAGE
+============================================ */
+.cnt-tel-box {
+  background: #f8f8f8; border-radius: 6px; padding: 40px 32px;
+  text-align: center; margin-bottom: 48px;
+}
+.cnt-tel-big {
+  display: block; font-family: var(--font-disp); font-size: 54px;
+  color: var(--orange); letter-spacing: 2px; margin: 10px 0 6px; line-height: 1;
+}
+.frm-wrap {
+  background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 48px;
+}
+.frm-title { font-size: 18px; font-weight: 800; text-align: center; margin-bottom: 6px; }
+.frm-sub { font-size: 13px; color: var(--gray); text-align: center; margin-bottom: 32px; }
+.fgrp { margin-bottom: 26px; }
+.flbl { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.req { background: #e0283e; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 2px; }
+.finp, .fsel, .ftxt {
+  width: 100%; padding: 12px 15px; border: 1px solid #ddd;
+  border-radius: 3px; font-size: 15px; font-family: var(--font-jp);
+  background: #fafafa; transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+.finp:focus, .fsel:focus, .ftxt:focus {
+  outline: none; border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(232,101,10,0.1); background: #fff;
+}
+.ftxt { height: 150px; resize: vertical; }
+.fsub {
+  width: 100%; padding: 17px; background: var(--orange); color: #fff;
+  border: none; border-radius: 3px; font-size: 16px; font-weight: 800;
+  font-family: var(--font-jp); cursor: pointer; transition: background 0.2s;
+}
+.fsub:hover { background: var(--orange-h); }
+
+/* ============================================
+   SNOW PAGE
+============================================ */
+.snow-hero {
+  height: 360px;
+  background: linear-gradient(135deg, #0a1f35 0%, #1a4a7a 50%, #2d6a9f 100%);
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.snow-flakes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sf {
+  position: absolute; top: -20px; color: rgba(255,255,255,0.3);
+  font-size: 18px; animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(400px) rotate(360deg); opacity: 0; } }
+.snow-hero-cnt { position: relative; z-index: 1; text-align: center; color: #fff; }
+.snow-hero-cnt h1 { font-size: clamp(28px, 5vw, 54px); font-weight: 900; margin-top: 10px; }
+.snow-hero-cnt p { color: rgba(255,255,255,0.65); margin-top: 10px; font-size: 15px; }
+.snow-banner {
+  background: linear-gradient(135deg, #132d4a 0%, #1e4d7a 100%);
+  padding: 72px 0; color: #fff; text-align: center;
+}
+.snow-banner h2 { color: #fff; margin-bottom: 16px; }
+.snow-banner p { color: rgba(255,255,255,0.68); max-width: 580px; margin: 0 auto; line-height: 1.8; font-size: 15px; }
+.snow-feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.snow-feat {
+  background: #fff; border-radius: 6px; padding: 36px 28px;
+  text-align: center; border: 1px solid #eee;
+}
+.snow-feat .ico { font-size: 44px; margin-bottom: 14px; }
+.snow-feat h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.snow-feat p { font-size: 14px; color: #555; line-height: 1.7; }
+.snow-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 920px; margin: 0 auto; }
+.snow-menu-card { background: #fff; border-radius: 6px; padding: 30px 24px; border: 1px solid #eee; }
+.snow-menu-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #1a3a5c; }
+.snow-menu-card p { font-size: 13.5px; color: #555; line-height: 1.75; }
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 48px; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat:last-child { grid-column: auto; }
+  .svc-det-grid { grid-template-columns: 1fr; }
+  .svc-det-grid.rev > :first-child { order: 1; }
+  .svc-det-grid.rev > :last-child { order: 2; }
+}
+@media (max-width: 768px) {
+  .main-nav { display: none; }
+  .ham { display: flex; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .cta-grid { grid-template-columns: 1fr; }
+  .cta-div { width: 60px; height: 1px; margin: 0 auto; }
+  .map-info { grid-template-columns: 1fr; }
+  .ftr-grid { grid-template-columns: 1fr; gap: 40px; }
+  .snow-feat-grid { grid-template-columns: 1fr; }
+  .snow-menu-grid { grid-template-columns: 1fr; }
+  .frm-wrap { padding: 28px 20px; }
+  .sec { padding: 64px 0; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .scroll-ind { display: none; }
+  .co-table th { width: 110px; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 20px; }
+  .hdr-inner { padding: 0 20px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:last-child { grid-column: span 2; }
+  .cases-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <div class="logo" onclick="showPage('home')">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,36 2,36" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <polygon points="20,10 32,32 8,32" fill="#1a1a1a"/>
+      </svg>
+      <div class="logo-txt">
+        <span class="logo-name">株式会社IHY</span>
+        <span class="logo-sub">小樽の解体業者</span>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a onclick="showPage('service')">サービス内容</a>
+      <a onclick="showPage('cases')">施工事例</a>
+      <a onclick="showPage('company')">会社概要</a>
+      <a onclick="showPage('contact')" class="nav-cta">無料相談・お問い合わせ</a>
+    </nav>
+    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob-menu" id="mobMenu">
+    <a onclick="showPage('service');closeMob()">サービス内容</a>
+    <a onclick="showPage('cases');closeMob()">施工事例</a>
+    <a onclick="showPage('company');closeMob()">会社概要</a>
+    <a onclick="showPage('snow');closeMob()">除雪・排雪</a>
+    <a onclick="showPage('contact');closeMob()" class="mob-cta">無料相談・お問い合わせ</a>
+  </div>
+</header>
+
+<!-- PAGE TABS -->
+<div class="page-tabs" id="pageTabs" style="display:none">
+  <button class="ptab" onclick="showPage('home')">🏠 ホーム</button>
+  <button class="ptab" data-page="service" onclick="showPage('service')">サービス内容</button>
+  <button class="ptab" data-page="cases" onclick="showPage('cases')">施工事例</button>
+  <button class="ptab" data-page="company" onclick="showPage('company')">会社概要</button>
+  <button class="ptab" data-page="snow" onclick="showPage('snow')">除雪・排雪</button>
+  <button class="ptab" data-page="contact" onclick="showPage('contact')">お問い合わせ</button>
+</div>
+
+<!-- ====================================================
+  PAGE: HOME
+===================================================== -->
+<div class="page on" id="page-home">
+
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide act" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80')"></div>
+    </div>
+    <div class="hero-ov"></div>
+    <div class="hero-cnt">
+      <div class="hero-badge">小樽・札幌・余市〜後志全域対応</div>
+      <h1 class="hero-h1"><span>プロの解体で、</span><span>未来へつなぐ。</span></h1>
+      <p class="hero-p">空き家問題・老朽化建物・火災現場まで<br>迅速・丁寧・安心の解体工事</p>
+      <div class="hero-btns">
+        <button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料相談はこちら</button>
+        <button class="btn btn--outline-white" onclick="showPage('cases')">施工事例を見る →</button>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <button class="dot act" onclick="goSlide(0)"></button>
+      <button class="dot" onclick="goSlide(1)"></button>
+      <button class="dot" onclick="goSlide(2)"></button>
+    </div>
+    <div class="scroll-ind"><span>SCROLL</span><div class="scroll-line"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="fi">
+          <span class="sec-label">ABOUT US</span>
+          <h2 class="sec-title" style="margin-bottom:20px;">空き家問題に、<br>真剣に向き合う。</h2>
+          <p>私たちは、今後急速に拡大する空き家問題に注視しています。強みとして若い担い手で現場をスピーディーに進めることができます。工期が短くなれば近隣住民への騒音などの配慮が軽減されます。また空き家に残されたゴミなども全て引き受けから廃棄まで行います。</p>
+          <span class="link-arr" onclick="showPage('company')">会社概要を見る →</span>
+        </div>
+        <div class="fi fi-d1">
+          <div class="stats">
+            <div class="stat"><span class="stat-n">2014</span><span class="stat-l">年 創業</span></div>
+            <div class="stat"><span class="stat-n">100<small>+</small></span><span class="stat-l">施工実績</span></div>
+            <div class="stat"><span class="stat-n">12</span><span class="stat-l">対応地域</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-dark">
+    <div class="container">
+      <div class="sec-head text-center">
+        <span class="sec-label sec-label--light">SERVICE</span>
+        <h2 class="sec-title sec-title--light">解体プラン</h2>
+        <p class="sec-desc sec-desc--light">家屋解体 ／ アパート解体 ／ 火災現場の解体</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card fi" onclick="showPage('service')">
+          <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80')"></div>
+          <div class="svc-card-body"><span class="svc-tag">家屋解体</span><h3>木造・相続</h3><p>木造住宅から相続物件まで。スピーディーな施工で近隣への影響を最小限に。</p><span class="svc-card-lnk">詳しく見る →</span></div>
+        </div>
+        <div class="svc-card fi fi-d1" onclick="showPage('service')">
+          <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80')"></div>
+          <div class="svc-card-body"><span class="svc-tag">アパート解体</span><h3>3階建て対応</h3><p>木造・鉄骨造アパートに対応。構造に合わせた安全な解体を行います。</p><span class="svc-card-lnk">詳しく見る →</span></div>
+        </div>
+        <div class="svc-card fi fi-d2" onclick="showPage('service')">
+          <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80')"></div>
+          <div class="svc-card-body"><span class="svc-tag org">火災解体</span><h3>緊急対応</h3><p>焼失建物・被災建物の解体撤去。緊急の場合も迅速に対応いたします。</p><span class="svc-card-lnk">詳しく見る →</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head text-center">
+        <span class="sec-label">CASE</span>
+        <h2 class="sec-title">施工事例</h2>
+        <p class="sec-desc">実際に解体工事を行った時の事例をご紹介</p>
+      </div>
+      <div class="cases-grid">
+        <div class="case-item fi" onclick="showPage('cases')">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div>
+          <div class="case-body"><h4>【小樽市】2階建て木造店舗の解体工事の施工事例</h4><p class="case-date">2025年11月3日</p></div>
+        </div>
+        <div class="case-item fi fi-d1" onclick="showPage('cases')">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div>
+          <div class="case-body"><h4>【小樽市】1階建て平屋の解体工事の施工事例</h4><p class="case-date">2025年10月23日</p></div>
+        </div>
+        <div class="case-item fi fi-d2" onclick="showPage('cases')">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div>
+          <div class="case-body"><h4>【小樽市】二階建て木造一軒家の解体工事の施工事例</h4><p class="case-date">2025年10月21日</p></div>
+        </div>
+      </div>
+      <div class="center-btn"><button class="btn btn--outline-dark" onclick="showPage('cases')">施工事例をもっと見る</button></div>
+    </div>
+  </section>
+
+  <section class="sec bg-light">
+    <div class="container">
+      <div class="sec-head text-center">
+        <span class="sec-label">INSTAGRAM</span>
+        <h2 class="sec-title">最新情報</h2>
+        <p class="sec-desc"><a href="https://www.instagram.com/" target="_blank" style="color:var(--orange)">@ihy_kaitai</a> をフォローして最新の施工をチェック</p>
+      </div>
+      <div class="ig-wrap">
+        <div class="ig-box fi">
+          <div class="ig-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <p>Instagramの投稿がここに表示されます。<br>アカウント連携後に有効になります。</p>
+          <a href="https://www.instagram.com/" target="_blank" class="btn-ig">Instagramを見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="area-sec" style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&q=80')">
+    <div class="area-ov"></div>
+    <div class="area-inner container">
+      <div class="sec-head text-center"><span class="sec-label sec-label--light">AREA</span><h2 class="sec-title sec-title--light">対応地域</h2><p class="sec-desc sec-desc--light">小樽・札幌・余市〜後志全域に対応</p></div>
+      <div class="area-tags"><span>小樽市</span><span>札幌市</span><span>余市町</span><span>倶知安町</span><span>岩内町</span><span>蘭越町</span><span>古平町</span><span>ニセコ町</span><span>留寿都村</span><span>真狩村</span><span>神恵内村</span><span>積丹町</span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head text-center"><span class="sec-label">ACCESS</span><h2 class="sec-title">アクセス</h2></div>
+      <div class="map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11532!2d141.002!3d43.192!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b2a8e7cf2f24f%3A0xd9c4cffca3e83dea!2z5YyX5rW36YGT5biC5aWz5rWq77yS5LiB55uu77yZ5Y2077yR77yR5Y-3!5e0!3m2!1sja!2sjp!4v1710000000000!5m2!1sja!2sjp" allowfullscreen="" loading="lazy"></iframe></div>
+      <div class="map-info">
+        <div class="map-row"><strong>住所</strong><span>〒047-0013 北海道小樽市奥沢2丁目9番11号</span></div>
+        <div class="map-row"><strong>電話</strong><a href="tel:070-8563-1176">070-8563-1176</a></div>
+        <div class="map-row"><strong>営業時間</strong><span>9:00〜18:00（平日・土・祝日）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-dark">
+    <div class="container">
+      <div class="cta-grid">
+        <div class="cta-col"><span class="cta-lbl">電話でお問い合わせ</span><a href="tel:070-8563-1176" class="cta-tel">TEL.070-8563-1176</a><p class="cta-hours">【営業時間】9:00〜18:00（平日・土・祝日）</p></div>
+        <div class="cta-div"></div>
+        <div class="cta-col"><span class="cta-lbl">WEBでお問い合わせ</span><button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料で相談する</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====================================================
+  PAGE: SERVICE
+===================================================== -->
+<div class="page" id="page-service">
+  <div class="pg-hero" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80')">
+    <div class="pg-hero-cnt"><span class="sec-label">SERVICE</span><h1>サービス内容</h1></div>
+  </div>
+  <div class="container"><div class="bc"><span onclick="showPage('home')">ホーム</span><span>›</span>サービス内容</div></div>
+
+  <section class="svc-det">
+    <div class="container">
+      <div class="svc-det-grid fi">
+        <div class="svc-det-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80')"></div>
+        <div class="svc-det-body">
+          <span class="svc-badge">家屋解体</span>
+          <h2>小樽市の家屋解体なら株式会社IHY</h2>
+          <p>木造住宅・空き家の解体工事を専門に行っています。老朽化した建物や相続で手に入れた空き家など、様々な状況に対応。</p>
+          <p>若いチームがスピーディーに施工し、近隣への影響を最小限に抑えます。空き家に残されたゴミや家財なども全て一括対応いたします。</p>
+          <ul class="feat-list">
+            <li>木造住宅・空き家の解体</li><li>相続物件の解体</li><li>残置物の撤去・廃棄</li><li>解体後の整地作業</li><li>近隣への配慮・防塵対策</li>
+          </ul>
+          <button class="btn btn--orange" onclick="showPage('contact')">無料相談はこちら</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-det bg-light">
+    <div class="container">
+      <div class="svc-det-grid rev fi">
+        <div class="svc-det-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80')"></div>
+        <div class="svc-det-body">
+          <span class="svc-badge">アパート解体</span>
+          <h2>小樽市でアパート解体なら株式会社IHY</h2>
+          <p>木造・鉄骨造のアパート解体に対応しています。3階建て程度の集合住宅まで、建物の構造に合わせた安全で確実な解体工事を実施。</p>
+          <p>現地調査の上、適正価格でお見積りいたします。</p>
+          <ul class="feat-list">
+            <li>木造・鉄骨造アパート対応</li><li>3階建てまで対応可能</li><li>安全な足場・養生設置</li><li>産業廃棄物の適正処理</li><li>解体後の整地・清掃</li>
+          </ul>
+          <button class="btn btn--orange" onclick="showPage('contact')">無料相談はこちら</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-det">
+    <div class="container">
+      <div class="svc-det-grid fi">
+        <div class="svc-det-img" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=80')"></div>
+        <div class="svc-det-body">
+          <span class="svc-badge">火災解体 緊急対応</span>
+          <h2>火災現場の解体なら株式会社IHY</h2>
+          <p>火災で焼失した建物・被災建物の解体撤去を行います。緊急の場合も迅速に対応いたします。</p>
+          <p>消防・保険会社との連絡や書類手続きについてもサポートいたします。まずはご連絡ください。</p>
+          <ul class="feat-list">
+            <li>焼失建物の緊急解体</li><li>被災建物・被害家屋の撤去</li><li>迅速な現地調査・見積り</li><li>煤・灰・残留物の処理</li><li>保険対応のサポート</li>
+          </ul>
+          <button class="btn btn--orange" onclick="showPage('contact')">緊急のご相談もこちら</button>
+          <p class="small-tel">TEL: <a href="tel:070-8563-1176">070-8563-1176</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-dark" style="text-align:center">
+    <div class="container">
+      <span class="sec-label sec-label--light">OTHER SERVICE</span>
+      <h2 class="sec-title sec-title--light" style="margin-bottom:16px">除雪・排雪サービス</h2>
+      <p style="color:rgba(255,255,255,0.55);margin-bottom:32px">冬季の除雪・排雪業務も承っております。</p>
+      <button class="btn btn--orange" onclick="showPage('snow')">除雪・排雪サービスを見る</button>
+    </div>
+  </section>
+  <section class="sec bg-dark" style="padding-top:0">
+    <div class="container"><div class="cta-grid">
+      <div class="cta-col"><span class="cta-lbl">電話でお問い合わせ</span><a href="tel:070-8563-1176" class="cta-tel">TEL.070-8563-1176</a><p class="cta-hours">9:00〜18:00（平日・土・祝日）</p></div>
+      <div class="cta-div"></div>
+      <div class="cta-col"><span class="cta-lbl">WEBでお問い合わせ</span><button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料で相談する</button></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ====================================================
+  PAGE: CASES
+===================================================== -->
+<div class="page" id="page-cases">
+  <div class="pg-hero" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80')">
+    <div class="pg-hero-cnt"><span class="sec-label">CASE</span><h1>施工事例</h1></div>
+  </div>
+  <div class="container"><div class="bc"><span onclick="showPage('home')">ホーム</span><span>›</span>施工事例</div></div>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head text-center"><span class="sec-label">CASE</span><h2 class="sec-title">施工事例</h2><p class="sec-desc">実際に解体工事を行った時の事例をご紹介</p></div>
+      <div class="filter-bar">
+        <button class="fbtn on" onclick="filterCase(this,'all')">すべて</button>
+        <button class="fbtn" onclick="filterCase(this,'house')">家屋解体</button>
+        <button class="fbtn" onclick="filterCase(this,'apt')">アパート解体</button>
+        <button class="fbtn" onclick="filterCase(this,'fire')">火災解体</button>
+      </div>
+      <div class="cases-list">
+        <div class="case-card fi" data-cat="house"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div><div class="case-card-body"><h3>【小樽市】2階建て木造店舗の解体工事の施工事例</h3><p>2025年11月3日</p></div></div>
+        <div class="case-card fi fi-d1" data-cat="house"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div><div class="case-card-body"><h3>【小樽市】1階建て平屋の解体工事の施工事例</h3><p>2025年10月23日</p></div></div>
+        <div class="case-card fi fi-d2" data-cat="house"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div><div class="case-card-body"><h3>【小樽市】二階建て木造一軒家の解体工事の施工事例</h3><p>2025年10月21日</p></div></div>
+        <div class="case-card fi" data-cat="house"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80')"><span class="case-img-tag">家屋解体</span></div><div class="case-card-body"><h3>【余市町】木造平屋の解体工事の施工事例</h3><p>2025年8月10日</p></div></div>
+        <div class="case-card fi fi-d1" data-cat="apt"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80')"><span class="case-img-tag">アパート解体</span></div><div class="case-card-body"><h3>【小樽市】3階建て鉄骨造アパートの解体工事の施工事例</h3><p>2025年9月15日</p></div></div>
+        <div class="case-card fi fi-d2" data-cat="fire"><div class="case-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618047-f4c56c87e8b5?w=600&q=80')"><span class="case-img-tag" style="background:rgba(232,101,10,0.9)">火災解体</span></div><div class="case-card-body"><h3>【小樽市】火災現場のログハウス解体・撤去工事の施工事例</h3><p>2025年8月28日</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec bg-dark" style="padding-top:0">
+    <div class="container"><div class="cta-grid">
+      <div class="cta-col"><span class="cta-lbl">電話でお問い合わせ</span><a href="tel:070-8563-1176" class="cta-tel">TEL.070-8563-1176</a><p class="cta-hours">9:00〜18:00（平日・土・祝日）</p></div>
+      <div class="cta-div"></div>
+      <div class="cta-col"><span class="cta-lbl">WEBでお問い合わせ</span><button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料で相談する</button></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ====================================================
+  PAGE: COMPANY
+===================================================== -->
+<div class="page" id="page-company">
+  <div class="pg-hero" style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&q=80')">
+    <div class="pg-hero-cnt"><span class="sec-label">COMPANY</span><h1>会社概要</h1></div>
+  </div>
+  <div class="container"><div class="bc"><span onclick="showPage('home')">ホーム</span><span>›</span>会社概要</div></div>
+
+  <section class="sec">
+    <div class="container" style="max-width:820px">
+      <div class="sec-head"><span class="sec-label">COMPANY</span><h2 class="sec-title">会社概要</h2></div>
+      <table class="co-table fi">
+        <tr><th>会社名</th><td>株式会社IHY</td></tr>
+        <tr><th>所在地</th><td>〒047-0013<br>北海道小樽市奥沢2丁目9番11号</td></tr>
+        <tr><th>代表者</th><td>代表取締役　市橋 雄太</td></tr>
+        <tr><th>設立</th><td>2014年4月1日</td></tr>
+        <tr><th>社員数</th><td>3名</td></tr>
+        <tr><th>電話番号</th><td><a href="tel:070-8563-1176" style="color:var(--orange);font-weight:700">070-8563-1176</a></td></tr>
+        <tr><th>営業時間</th><td>9:00〜18:00（平日・土・祝日）</td></tr>
+        <tr><th>業務内容</th><td>・家屋・アパート等の解体工事一式<br>・除排雪業務</td></tr>
+        <tr><th>対応地域</th><td>小樽市・札幌市・余市町・倶知安町・岩内町・蘭越町・古平町・ニセコ町・留寿都村・真狩村・神恵内村・積丹町</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="sec bg-light">
+    <div class="container" style="max-width:820px">
+      <div class="sec-head"><span class="sec-label">ACCESS</span><h2 class="sec-title">アクセス</h2></div>
+      <div class="map-frame fi"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11532!2d141.002!3d43.192!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b2a8e7cf2f24f%3A0xd9c4cffca3e83dea!2z5YyX5rW36YGT5biC5aWz5rWq77yS5LiB55uu77yZ5Y2077yR77yR5Y-3!5e0!3m2!1sja!2sjp!4v1710000000000!5m2!1sja!2sjp" allowfullscreen="" loading="lazy"></iframe></div>
+      <p style="font-size:14px;color:#666;margin-top:12px">〒047-0013 北海道小樽市奥沢2丁目9番11号</p>
+    </div>
+  </section>
+  <section class="sec bg-dark" style="padding-top:0">
+    <div class="container"><div class="cta-grid">
+      <div class="cta-col"><span class="cta-lbl">電話でお問い合わせ</span><a href="tel:070-8563-1176" class="cta-tel">TEL.070-8563-1176</a><p class="cta-hours">9:00〜18:00（平日・土・祝日）</p></div>
+      <div class="cta-div"></div>
+      <div class="cta-col"><span class="cta-lbl">WEBでお問い合わせ</span><button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料で相談する</button></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ====================================================
+  PAGE: SNOW
+===================================================== -->
+<div class="page" id="page-snow">
+  <div class="snow-hero">
+    <div class="snow-flakes" id="snowFlakes"></div>
+    <div class="snow-hero-cnt"><span class="sec-label">SNOW REMOVAL</span><h1>除雪・排雪サービス</h1><p>北海道の冬を、安全に。</p></div>
+  </div>
+  <div class="container"><div class="bc"><span onclick="showPage('home')">ホーム</span><span>›</span>除雪・排雪サービス</div></div>
+
+  <div class="snow-banner">
+    <div class="container"><span class="sec-label sec-label--light">SNOW REMOVAL SERVICE</span><h2>北海道の冬、お任せください</h2><p>小樽市を中心に、札幌市・余市町など後志全域で除雪・排雪業務を承っています。積雪による駐車場・敷地内の除雪作業を迅速・丁寧に対応いたします。</p></div>
+  </div>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head text-center"><span class="sec-label">FEATURE</span><h2 class="sec-title">除雪・排雪サービスの特徴</h2></div>
+      <div class="snow-feat-grid">
+        <div class="snow-feat fi"><div class="ico">❄️</div><h3>迅速な対応</h3><p>大雪の翌朝も素早く対応。通勤・通学前に間に合う早朝からの作業も可能です。</p></div>
+        <div class="snow-feat fi fi-d1"><div class="ico">🚜</div><h3>機械・重機対応</h3><p>重機を活用した大規模な排雪作業も可能。駐車場や広い敷地の雪処理もお任せください。</p></div>
+        <div class="snow-feat fi fi-d2"><div class="ico">📍</div><h3>地域密着</h3><p>小樽市在住のスタッフが対応。地元の道路事情・積雪状況を熟知しています。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-light">
+    <div class="container">
+      <div class="sec-head text-center"><span class="sec-label">MENU</span><h2 class="sec-title">サービスメニュー</h2></div>
+      <div class="snow-menu-grid">
+        <div class="snow-menu-card fi"><h3>🏠 戸建て・住宅</h3><p>駐車スペース、玄関前、通路などの除雪。定期契約から1回スポット対応まで。</p></div>
+        <div class="snow-menu-card fi fi-d1"><h3>🏢 駐車場・商業施設</h3><p>広い駐車場・商業施設の雪処理。重機を使った大規模排雪にも対応。</p></div>
+        <div class="snow-menu-card fi fi-d2"><h3>🏗️ 工事現場・空き地</h3><p>工事現場や空き地の除雪・排雪。スムーズな工事進行をサポートします。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="area-sec" style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&q=80')">
+    <div class="area-ov"></div>
+    <div class="area-inner container">
+      <div class="sec-head text-center"><span class="sec-label sec-label--light">AREA</span><h2 class="sec-title sec-title--light">対応地域</h2></div>
+      <div class="area-tags"><span>小樽市</span><span>札幌市</span><span>余市町</span><span>倶知安町</span><span>岩内町</span><span>蘭越町</span><span>古平町</span><span>ニセコ町</span><span>留寿都村</span><span>真狩村</span><span>神恵内村</span><span>積丹町</span></div>
+    </div>
+  </div>
+  <section class="sec bg-dark" style="padding-top:64px">
+    <div class="container"><div class="cta-grid">
+      <div class="cta-col"><span class="cta-lbl">電話でお問い合わせ</span><a href="tel:070-8563-1176" class="cta-tel">TEL.070-8563-1176</a><p class="cta-hours">9:00〜18:00（平日・土・祝日）</p></div>
+      <div class="cta-div"></div>
+      <div class="cta-col"><span class="cta-lbl">WEBでお問い合わせ</span><button class="btn btn--orange btn--lg" onclick="showPage('contact')">✉ 無料で相談する</button></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ====================================================
+  PAGE: CONTACT
+===================================================== -->
+<div class="page" id="page-contact">
+  <div class="pg-hero" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80')">
+    <div class="pg-hero-cnt"><span class="sec-label">CONTACT</span><h1>無料相談・お問い合わせ</h1></div>
+  </div>
+  <div class="container"><div class="bc"><span onclick="showPage('home')">ホーム</span><span>›</span>お問い合わせ</div></div>
+
+  <section class="sec">
+    <div class="container" style="max-width:860px">
+      <div class="sec-head text-center"><span class="sec-label">CONTACT</span><h2 class="sec-title">お問い合わせ</h2><p class="sec-desc">お電話またはメールどちらかお選びください</p></div>
+      <div class="cnt-tel-box">
+        <p style="font-size:12px;color:var(--gray);font-family:var(--font-en);letter-spacing:3px;text-transform:uppercase">電話でのお問い合わせ</p>
+        <a href="tel:070-8563-1176" class="cnt-tel-big">TEL.070-8563-1176</a>
+        <p style="font-size:14px;color:#666">【営業時間】9:00〜18:00（平日・土・祝日）</p>
+        <p style="font-size:13px;color:#999;margin-top:6px">作業中で電話に出れないことがありますが、必ず折り返しお電話させていただきます。</p>
+      </div>
+      <div class="frm-wrap fi" id="formWrap">
+        <p class="frm-title">こちらに必要事項をご入力ください</p>
+        <p class="frm-sub">送信後、自動返信メールをお送りします。</p>
+        <form onsubmit="submitForm(event)">
+          <div class="fgrp"><label class="flbl">お名前 <span class="req">必須</span></label><input type="text" id="fname" class="finp" placeholder="例：山田 太郎" required></div>
+          <div class="fgrp"><label class="flbl">メールアドレス <span class="req">必須</span></label><input type="email" id="femail" class="finp" placeholder="info@example.com" required><input type="email" class="finp" placeholder="確認用（もう一度ご入力ください）" style="margin-top:8px"></div>
+          <div class="fgrp"><label class="flbl">電話番号</label><input type="tel" class="finp" placeholder="例：070-8563-1176"></div>
+          <div class="fgrp"><label class="flbl">建物の種類 <span class="req">必須</span></label><select class="fsel" required><option value="">選択してください</option><option>木造住宅（一戸建て）</option><option>アパート・集合住宅</option><option>店舗・事務所</option><option>火災現場の建物</option><option>除雪・排雪のご依頼</option><option>その他</option></select></div>
+          <div class="fgrp"><label class="flbl">ご住所</label><input type="text" class="finp" placeholder="例：北海道小樽市〇〇町"></div>
+          <div class="fgrp"><label class="flbl">お問い合わせ内容</label><textarea class="ftxt" placeholder="解体をご希望の建物の状況・ご要望などをご記入ください。"></textarea></div>
+          <button type="submit" class="fsub">送信する →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <div class="logo" onclick="showPage('home')" style="margin-bottom:20px">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><polygon points="20,2 38,36 2,36" fill="none" stroke="#fff" stroke-width="2.5"/><polygon points="20,10 32,32 8,32" fill="#fff"/></svg>
+          <div class="logo-txt"><span class="logo-name" style="color:#fff">株式会社IHY</span><span class="logo-sub">小樽の解体業者</span></div>
+        </div>
+        <p>〒047-0013<br>北海道小樽市奥沢2丁目9番11号</p>
+        <a href="tel:070-8563-1176">070-8563-1176</a>
+      </div>
+      <nav class="ftr-nav">
+        <a onclick="showPage('home')">ホーム</a>
+        <a onclick="showPage('service')">サービス内容</a>
+        <a onclick="showPage('cases')">施工事例</a>
+        <a onclick="showPage('company')">会社概要</a>
+        <a onclick="showPage('snow')">除雪・排雪</a>
+        <a onclick="showPage('contact')">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="ftr-bottom"><p>© Copyright 2026 株式会社IHY All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('on');
+  const tabs = document.getElementById('pageTabs');
+  tabs.style.display = id === 'home' ? 'none' : 'flex';
+  if (id !== 'home') {
+    document.querySelectorAll('.ptab').forEach(t => {
+      t.classList.toggle('on', t.dataset.page === id);
+    });
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(runFades, 80);
+  if (id === 'snow') spawnSnow();
+}
+
+// MOBILE MENU
+function toggleMob() {
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mobMenu').classList.remove('open');
+}
+
+// HERO SLIDESHOW
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dots .dot');
+function goSlide(n) {
+  slides[curSlide].classList.remove('act');
+  dots[curSlide].classList.remove('act');
+  curSlide = n;
+  slides[curSlide].classList.add('act');
+  dots[curSlide].classList.add('act');
+}
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5000);
+
+// HEADER SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 40);
+  runFades();
+});
+
+// FADE-IN
+function runFades() {
+  document.querySelectorAll('.fi:not(.on)').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('on');
+  });
+}
+setTimeout(runFades, 200);
+
+// FILTER
+function filterCase(btn, cat) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.case-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// CONTACT FORM
+function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  document.getElementById('formWrap').innerHTML = `
+    <div style="text-align:center;padding:56px 24px">
+      <div style="font-size:56px;margin-bottom:20px">✅</div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:16px;color:#1a1a1a">送信が完了しました</h3>
+      <p style="color:#666;line-height:1.9;font-size:15px">
+        お問い合わせありがとうございます。<br>
+        <strong>${name} 様</strong>のメールアドレス（${email}）に<br>
+        自動返信メールをお送りしました。<br><br>
+        内容を確認後、担当者よりご連絡いたします。
+      </p>
+      <button onclick="showPage('home')" style="margin-top:32px;background:#e8650a;color:#fff;padding:14px 36px;border-radius:3px;font-size:15px;font-weight:800;border:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif">トップへ戻る</button>
+    </div>`;
+}
+
+// SNOW
+function spawnSnow() {
+  const c = document.getElementById('snowFlakes');
+  if (!c || c.children.length > 0) return;
+  ['❄','❅','❆','✦','❄','❅','✧','❆'].forEach((f,i) => {
+    const sf = document.createElement('div');
+    sf.className = 'sf';
+    sf.textContent = f;
+    sf.style.cssText = `left:${(i*12.5)+Math.random()*10}%;font-size:${12+Math.random()*14}px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*4}s;opacity:${0.2+Math.random()*0.35}`;
+    c.appendChild(sf);
+  });
+}
+</script>
+</body>
+</html>
